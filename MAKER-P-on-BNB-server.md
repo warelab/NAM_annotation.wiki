@@ -166,6 +166,9 @@ Note:
 * Curated protein evidence AT, Sb, Os  (two longest peptides) 
 * Alt specie flcDNA
 ** Rice- (32,148);Sorghum Iso-seq- Bo(37,655); Reddy’s (31,881).
+* the iso-seq and alt specie transcripts were filtered to Remove intron retention using the protocol described here:https://github.com/warelab/Maize-B73-RefGen_v5/issues/16
+* The augustus HMM was generate using the BRAKER tool using Mikado rna-seq and proteins.
+
 ```
 
 ### Step 4. preparing qsub script 
