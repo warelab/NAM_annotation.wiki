@@ -94,5 +94,9 @@ Run the annotation comparison like so:
 Once the annotation comparison is complete, PASA will output a new GFF3 file that contains the PASA-updated version of the genome annotation, including those gene models successfully updated by PASA, and those that remained untouched. This file will be named '${mysql_db}.gene_structures_post_PASA_updates.$pid.gff3', where $pid is the process ID for this annotation comparison computation.
 
 
+Note: 
+* Additionally decided to include NAM mikado transcripts to update annotations.
+* the protocol above was repeated using NAM mikado transcripts as evidence and output gff from the above PASA runs.
+
 
 
