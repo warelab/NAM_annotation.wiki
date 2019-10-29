@@ -1,4 +1,4 @@
-# MAKER run on BNB
+# MAKER-P run on BNB
 
 The below protocol describes the steps to run MAKER-P pipeline on CSHL BNB cluster. The protocol uses maize genome for annotation using MAKER-P
 
