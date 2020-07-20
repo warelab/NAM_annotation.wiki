@@ -1,0 +1,62 @@
+This SOP explains the steps involved after the annotation pipeline, including load genes to ensemble core database, improve and refine the models, interproScan the proteins, dump gff and fasta for sharing 
+
+***
+
+1. Remove the old genes from the core database, load the gene sets directly coming out of Kapeel's annotation pipeline. These genes are the union of mikado and braker annotations. They were further filtered to the following three sets.
+
+
+    The symlinks in `/sonas-hs/ware/hpc_norepl/data/weix/NAM/` to the data are
+
+   a. this represents the highest confident set of coding genes: with both 
+    1.  AED < 0.75 and 
+    2.  phylogenetic conserved at Androgopocea 
+   > `UnionFilteredModels -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/aed_lt_75_androp_abv`
+        
+   b. this represents maize specific coding genes: 
+    1. AED < 0.75 and 
+    2. both start and stop codon in the original model 
+    > `LineageBothStartStop -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/lineage_specific/lt_75/both-cds-start-stop`
+         
+   c. this is maize specific non_coding genes:
+    1. AED < 0.75
+    2. missing either start codon  or stop codon or both in the original model
+    > `LineageNonCoding -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/lineage_specific/lt_75/with-either-cds-start-or-stop-or-both`
+        
+
+ Example with B73:
+
+        cd /sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore:
+ 
+        ../scripts/load_union.sh b73 cshl_gene
+
+                #it will delete from b73 nam core database the old genes under analysis logic_name 'cshl_gene' and load new gene set under the gff file
+                #/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionFilteredModels/b73.mikado.braker.pasa.lt_75.conserved.gff
+                #and validate the database with proteins in 
+                #/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionFilteredModels/b73.mikado.braker.pasa.lt_75.conserved.protein.fasta 
+
+                #load maize specific coding genes 
+        ../scripts/load_union_lineage.sh b73
+        #mysqldump -u plensembl -pAudreyII -h bhsqldw1 zea_maysb73_core_3_87_1 | gzip > b73/zea_maysb73_core_3_87_1.conservedGenes.lineageSpProt.sql.gz
+ 
+                #load maize specific non_coding genes   
+        ../scripts/load_lineage_noncoding.sh b73 
+                # load gene as non_coding, there is no translation stored 
+
+                #make a backup before handover for Andrew to fix and polish the models
+        mysqldump -u plensembl -pAudreyII -h bhsqldw1 zea_maysb73_core_3_87_1 | gzip > b73/zea_maysb73_core_3_87_1.conservedGenes.bfFix.sql.gz
+
+2. Now hand over the core database to Andrew, he will run his CDS fix pipeline to improve the models. and dump the proteins for interproScan 
+
+3. The really short protein coding genes (with < 50aa) will need to be reassigned to non_coding type, the symlink
+
+        d. transcripts_lt_50aa -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/transcripts_lt_50aa
+        #this is also need to be reassigned as nonCoding genes
+
+4. Run interproScan on the proteins
+
+
+5. Andrew run his TRaCE to assign canonical transcript
+
+6. Dump genes into the following format 
+        1) gff with cannonical and interpro domains
+        2) fasta files for cDNA, CDs, protein
