@@ -29,7 +29,7 @@ This SOP explains the steps involved after the annotation pipeline. It covers fr
 
    > args2: the old gene set logic_name to delete, for example, mikado_gene
 
-   > it will create a directory with NAM line name such as cml52/, remove the old gene set under the logic_name "mikado_gene" in the existing ensemble core database, load the 3 sets of genes, coding genes under the name "cshl_gene", non_coding genes under the name  "cshl_noncoding_gene". At each loading, it will ask for the user to confirm the input file is correct, after receiving 'Y' as the answer, it will continue with the loading, after which a check of the translation with protein sequences. It writes the output in files named translation.*.out.
+   > it will create a directory with NAM line name such as cml52/, remove the old gene set under the logic_name "mikado_gene" in the existing ensemble core database, load the 3 sets of genes, coding genes under the name "cshl_gene", non_coding genes under the name  "cshl_noncoding_gene". At each loading, it will ask for the user to confirm the input file is correct, after receiving 'Y' as the answer, it will continue with the loading, after which a check of the translation with protein sequences will be performed. It writes the output in files named translation.*.out.
 
 
 * The working directory is `/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore`
@@ -40,7 +40,7 @@ This SOP explains the steps involved after the annotation pipeline. It covers fr
 
         cd /sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore:
  
-        ../scripts/load_union.sh b73 cshl_gene
+        qrsh -V -cwd -l h_vmem=10G,mem_free=5G ../scripts/load_union.sh b73 cshl_gene
 
                 #it will delete from b73 nam core database the old genes under analysis logic_name 'cshl_gene' and load new gene set under the gff file
                 #/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionFilteredModels/b73.mikado.braker.pasa.lt_75.conserved.gff
@@ -48,9 +48,8 @@ This SOP explains the steps involved after the annotation pipeline. It covers fr
                 #/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionFilteredModels/b73.mikado.braker.pasa.lt_75.conserved.protein.fasta 
 
                 #load maize specific coding genes 
-        ../scripts/load_union_lineage.sh b73
-        #mysqldump -u plensembl -pAudreyII -h bhsqldw1 zea_maysb73_core_3_87_1 | gzip > b73/zea_maysb73_core_3_87_1.conservedGenes.lineageSpProt.sql.gz
- 
+        qrsh -V -cwd -l h_vmem=10G,mem_free=5G  ../scripts/load_union_lineage.sh b73
+        
                 #load maize specific non_coding genes   
         ../scripts/load_lineage_noncoding.sh b73 
                 # load gene as non_coding, there is no translation stored 
