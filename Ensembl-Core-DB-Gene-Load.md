@@ -62,7 +62,7 @@ Now hand over the core database to Andrew, he will run his CDS fix pipeline to i
 
 The really short protein coding genes (with < 50aa) will need to be reassigned to non_coding type, Kapeel identifies those genes and the symlink for that directory is
 
-        > `transcripts_lt_50aa -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/transcripts_lt_50aa`
+         transcripts_lt_50aa -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/transcripts_lt_50aa
        
 
 ### 4. Run interproScan on the proteins
