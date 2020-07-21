@@ -23,6 +23,8 @@ This SOP explains the steps involved after the annotation pipeline. It covers fr
     > `LineageNonCoding -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/lineage_specific/lt_75/with-either-cds-start-or-stop-or-both`
         
 
+***
+
  * the script is `/sonas-hs/ware/hpc_norepl/data/weix/NAM/scripts/load_all.sh`
 
    > args1: name line name, for example: cml52
@@ -33,32 +35,22 @@ This SOP explains the steps involved after the annotation pipeline. It covers fr
 
    > **This is an interactive script, the user needs to confirm the input file is correct by typing 'Y'. Each loading takes about 3 hours**. 
 
-   > **When the script is done running, make sure to check the 3 $nam/badGenes2del.* files, make sure they are all empty, otherwise, it didn't pass the quality check and calls for an investigation.**
+   > **When the script is done running, make sure to check the 3 $nam/badGenes2del* files, make sure they are all empty, otherwise, it didn't pass the quality check and calls for an investigation.**
 
 * The working directory is `/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore`
 
 
+* An example of running the loading in batch
 
- Example with B73:
-
-        cd /sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore:
- 
-        qrsh -V -cwd -l h_vmem=10G,mem_free=5G ../scripts/load_union.sh b73 cshl_gene
-
-                #it will delete from b73 nam core database the old genes under analysis logic_name 'cshl_gene' and load new gene set under the gff file
-                #/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionFilteredModels/b73.mikado.braker.pasa.lt_75.conserved.gff
-                #and validate the database with proteins in 
-                #/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionFilteredModels/b73.mikado.braker.pasa.lt_75.conserved.protein.fasta 
-
-                #load maize specific coding genes 
-        qrsh -V -cwd -l h_vmem=10G,mem_free=5G  ../scripts/load_union_lineage.sh b73
+       cd /sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore 
         
-                #load maize specific non_coding genes   
-        ../scripts/load_lineage_noncoding.sh b73 
-                # load gene as non_coding, there is no translation stored 
+       for line in `cat TropicalNAM` 
+         
+             do echo $line; ../scripts/load_all.sh $line mikado_gene 
+     
+        done
+ 
 
-                #make a backup before handover for Andrew to fix and polish the models
-        mysqldump -u plensembl -pAudreyII -h bhsqldw1 zea_maysb73_core_3_87_1 | gzip > b73/zea_maysb73_core_3_87_1.conservedGenes.bfFix.sql.gz
 
 2. Now hand over the core database to Andrew, he will run his CDS fix pipeline to improve the models. and dump the proteins for interproScan 
 
