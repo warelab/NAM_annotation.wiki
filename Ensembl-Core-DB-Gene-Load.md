@@ -31,12 +31,13 @@ This SOP explains the steps involved after the annotation pipeline. It covers fr
 
    > it will create a directory with NAM line name such as cml52/, remove the old gene set under the logic_name "mikado_gene" in the existing ensemble core database, load the 3 sets of genes, coding genes under the name "cshl_gene", non_coding genes under the name  "cshl_noncoding_gene". At each loading, it will ask for the user to confirm the input file is correct, after receiving 'Y' as the answer, it will continue with the loading, after which a check of the translation with protein sequences will be performed. It writes the output in files named translation.*.out.
 
-   > This is an interactive script, user needs to confirm the input file is correct by typing 'Y'. Each loading takes about 3 hours. 
+   > **This is an interactive script, the user needs to confirm the input file is correct by typing 'Y'. Each loading takes about 3 hours**. 
 
+   > **When the script is done running, make sure to check the 3 $nam/badGenes2del.* files, make sure they are all empty, otherwise, it didn't pass the quality check and calls for an investigation.**
 
 * The working directory is `/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore`
 
-* 
+
 
  Example with B73:
 
