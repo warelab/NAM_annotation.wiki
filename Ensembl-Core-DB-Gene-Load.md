@@ -1,4 +1,4 @@
-This SOP explains the steps involved after the annotation pipeline, including load genes to ensemble core database, improve and refine the models, interproScan the proteins, dump gff and fasta for sharing 
+This SOP explains the steps involved after the annotation pipeline. It covers from loading genes to ensemble core database, to improving/refining the models, to running interproScan on proteins, and dumping gff and fasta out of the database 
 
 ***
 
