@@ -7,21 +7,34 @@ This SOP explains the steps involved after the annotation pipeline. It covers fr
 
     The symlinks in `/sonas-hs/ware/hpc_norepl/data/weix/NAM/` to the data are
 
-   a. this represents the highest confident set of coding genes: with both 
+   a. this set represents the high confident coding genes: with both 
     1.  AED < 0.75 and 
     2.  phylogenetic conserved at Androgopocea 
    > `UnionFilteredModels -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/aed_lt_75_androp_abv`
         
-   b. this represents maize specific coding genes: 
+   b. this set represents maize specific coding genes: 
     1. AED < 0.75 and 
     2. both start and stop codon in the original model 
     > `LineageBothStartStop -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/lineage_specific/lt_75/both-cds-start-stop`
          
-   c. this is maize specific non_coding genes:
+   c. this set is maize specific non_coding genes:
     1. AED < 0.75
     2. missing either start codon  or stop codon or both in the original model
     > `LineageNonCoding -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/lineage_specific/lt_75/with-either-cds-start-or-stop-or-both`
         
+
+ * the script is `/sonas-hs/ware/hpc_norepl/data/weix/NAM/scripts/load_all.sh`
+
+   > args1: name line name, for example: cml52
+
+   > args2: the old gene set logic_name to delete, for example, mikado_gene
+
+   > it will create a directory with NAM line name such as cml52/, remove the old gene set under the logic_name "mikado_gene" in the existing ensemble core database, load the 3 sets of genes, coding genes under the name "cshl_gene", non_coding genes under the name  "cshl_noncoding_gene". At each loading, it will ask for the user to confirm the input file is correct, after receiving 'Y' as the answer, it will continue with the loading, after which a check of the translation with protein sequences. It writes the output in files named translation.*.out.
+
+
+* The working directory is `/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore`
+
+* 
 
  Example with B73:
 
