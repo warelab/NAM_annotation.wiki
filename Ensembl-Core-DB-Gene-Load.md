@@ -1,5 +1,7 @@
 This SOP explains the steps involved after the annotation pipeline. It covers from loading genes to ensemble core database, to improving/refining the models, to running interproScan on proteins, and dumping gff and fasta out of the database 
 
+[Progress tracking sheet](https://docs.google.com/spreadsheets/d/1_LaKMqcbvET7BkZqWRe9AC9wCtoq_9RpQPX343Jj2S8/edit#gid=704245044)
+
 ***
 
 ### 1. Load genes to ensemble core database with QC
