@@ -67,13 +67,19 @@ The really short protein coding genes (with < 50aa) will need to be reassigned t
          transcripts_lt_50aa -> /sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/transcripts_lt_50aa
        
 
-### 4. Andrew Or Kapeel run the GFF3QC tool kit to fix some gene model problem such as overlapping or duplicated genes. The following files were saved to `cshl_coding_corrected` folder.
-     * the list of genes changed, they will be removed from the database
-     * corrected gff file with all protein coding genes, unchanged ones and changed ones (with different gene names)
-     * complete fasta file of the protein for validation
+### 4. Run the GFF3QC tool kit to fix some gene model problem such as overlapping or duplicated genes.
+ 
+     The following files were saved to `cshl_coding_corrected` folder.
+
+     1. the list of genes changed, they will be removed from the database
+     2.  corrected gff file with all protein coding genes, unchanged ones and changed ones (with different gene names)
+     3. complete fasta file of the protein for validation
+
      There were confusions between the phase definition between GFF tools and ensembl database. They seem to differ slightly, so we decided to ignore the potential phase problems detected by `gramene-ensembl/scripts/QC-scripts/correct_phase.pl` and skip this step.
 
-### 5. Andrew assign gene ids and dump gff
+### 5. Assign gene ids and dump gff
+
+   Andrew assigns new names for the genes and dump a new complete gff to share with collaborators
 
 
 ### Run interproScan on the proteins
