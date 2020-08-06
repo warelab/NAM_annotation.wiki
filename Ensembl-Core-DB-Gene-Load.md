@@ -102,11 +102,21 @@ The really short protein coding genes (with < 50aa) will need to be reassigned t
          ARG3: Number of jobs to submit
 
     Example:
+
     /sonas-hs/ware/hpc/home/weix/gramene-ensembl/scripts/misc-scripts/setup_interpro_array.sh interproscan-oh43 ../cshl_coding_corrected/oh43.corrected.pep.fasta 100
 
-### 5. Andrew run his TRaCE to assign canonical transcript
+    Command:
+      cd /sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore
 
-### 6. Dump genes into the following format 
+    for line in `cat TropicalNAM` 
+     
+         do echo $line; /sonas-hs/ware/hpc/home/weix/gramene-ensembl/scripts/misc-scripts/setup_interpro_array.sh interproscan-$line ../protein_dump/${line}.pep.fasta 100 
+ 
+    done
+
+### 7. Andrew run his TRaCE to assign canonical transcript
+
+### 8. Dump genes into the following format 
 
         1) gff with cannonical and interpro domains
         2) fasta files for cDNA, CDs, protein
