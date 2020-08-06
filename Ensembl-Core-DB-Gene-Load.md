@@ -77,13 +77,32 @@ The really short protein coding genes (with < 50aa) will need to be reassigned t
 
      There were confusions between the phase definition between GFF tools and ensembl database. They seem to differ slightly, so we decided to ignore the potential phase problems detected by `gramene-ensembl/scripts/QC-scripts/correct_phase.pl` and skip this step.
 
+      Command:
+      cd /sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore
+
+      for line in `cat TropicalNAM` 
+         
+             do echo $line; ../scripts/replace_coding_corrected.sh $line 
+     
+        done
+ 
+     
 ### 5. Assign gene ids and dump gff
 
    Andrew assigns new names for the genes and dump a new complete gff to share with collaborators
+   Also the protein fasta with the new names
 
 
-### Run interproScan on the proteins
+### 6. Run interproScan on the proteins
 
+    /sonas-hs/ware/hpc/home/weix/gramene-ensembl/scripts/misc-scripts/setup_interpro_array.sh ARG1 ARG2 ARG3
+    
+         ARG1: project directory name
+         ARG2: input protein fasta file
+         ARG3: Number of jobs to submit
+
+    Example:
+    /sonas-hs/ware/hpc/home/weix/gramene-ensembl/scripts/misc-scripts/setup_interpro_array.sh interproscan-oh43 ../cshl_coding_corrected/oh43.corrected.pep.fasta 100
 
 ### 5. Andrew run his TRaCE to assign canonical transcript
 
