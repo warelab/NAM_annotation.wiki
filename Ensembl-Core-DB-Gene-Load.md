@@ -114,6 +114,15 @@ Dump fasta for interproscan
 
 `perl ~olson/dump_all.pl --registry /sonas-hs/ware/hpc_norepl/data/weix/NAM/registry/nam.reg --species zea_mayscml228 --bylogicname cshl_gene --bylogicname cshl_noncoding_gene --outfile cml228 >& dump_all.cml228 &`
 
+gffQC reviewed more problems especially ema0003 (feature not contained with parent feature), Kapeel fixed those genes and put the fixed gff and fast under
+
+`/sonas-hs/ware/hpc_norepl/data/kapeel/NAM/NAM_Canu1.8_new_runs/mikado_braker.evd.ab.nam.models/aed_lt_75/mikado_braker_pasa_union_all/gff/new/final/ensembl_dumps/new_gene_id_assign/gff3_fix_files/ema0003`
+
+Use the following script to replace those genes
+
+`/sonas-hs/ware/hpc_norepl/data/weix/NAM/UnionCore$  ../scripts/replace_ema0003_corrected.sh cml52`
+
+
 ### 6. Run interproScan on the proteins
 
     /sonas-hs/ware/hpc/home/weix/gramene-ensembl/scripts/misc-scripts/setup_interpro_array.sh ARG1 ARG2 ARG3
